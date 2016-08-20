@@ -9,13 +9,13 @@ see [notification specs](https://developer.gnome.org/notification-spec)
 
 Used to asynchronously initialize SimpleDBusNotifications.(Must be called 1st and callback must return before any other Methods are called or signals connected.)
 
-see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/notification-spec/#protocol)
+see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/notification-spec/#protocol) and [org.freedesktop.Notifications.GetServerInformation](https://developer.gnome.org/notification-spec/#protocol)
 
 * <b>parameters:</b>
 
     * app_name - String: You application's name.(Can be an empty string.)
 
-    * callback - Function/Method: The callback to be called once initialization has completed. Returns a list of the server's Capabilities in the callback.
+    * callback - Function/Method: The callback to be called once initialization has completed. A list of the server's Capabilities and a dictionary of the server info is passed to the callback.
 
 * <b>returns:</b>
 
@@ -25,9 +25,14 @@ see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/
 ```python
     self.notification = SimpleDBusNotifications.async_init('My App Name', self.on_init_finish)
 
-    def on_init_finish(self, caps):
-        for cap in caps:
-            print(cap)
+    def on_init_finish(self, server_info, capabilities):
+        print('Server information:')
+        for key, value in server_info.items():
+            print(key, value)
+        print('\n')
+        print('Server Capabilities:')
+        for capability in capabilities:
+            print(capability)
 ```
 
 ### new:
