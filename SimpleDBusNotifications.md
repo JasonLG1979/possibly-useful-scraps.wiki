@@ -19,7 +19,9 @@ see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/
 
     * app_name - String: You application's name.(Can be an empty string.)
 
-    * callback - Function/Method: The callback to be called once initialization has completed. A dictionary of strings of the server info and a list of strings of the server capabilities are passed to the callback. Use the capabilities and server info to decide what to do with hints. For example different server spec versions use slightly different hint names and different servers may support vendor specific hints.    
+    * callback - Function/Method: The callback to be called once initialization has completed. A dictionary of strings of the server info and a list of strings of the server capabilities are passed to the callback.
+
+        * <i>Note:</i> Use the capabilities and server info to decide what to do with hints. For example different server spec versions use slightly different hint names and different servers may support vendor specific hints.    
 
 * <b>returns:</b>
 
@@ -67,7 +69,9 @@ see [org.freedesktop.Notifications.Notify](https://developer.gnome.org/notificat
 
     * body - String: The subtitle of the notification.
 
-    * icon - String: An icon name or uri of an image to be displayed.
+    * icon - String: An icon name or uri of an image to be displayed. Can be an empty string indicating no icon. 
+
+        * <i>Note:</i> The icon/image used in the notification can also be set as a hint. But it must be remembered that hints are persistent so you may want to clear/overwrite said hint unless you want to use the same image over again.  
 
 <i>Example:</i>
 ```python
@@ -109,7 +113,7 @@ Clears all actions. Actions are persistent across notifications. Before new acti
 ### set_hint:
 <b><i>set_hint(key, value)</i></b>
 
-Set notification hints.
+Set notification hints. hints are persistent and generally static with the exception of the hints used to set the icon/image. For the most part they only need to be set once. 
 
 see [Hints](https://developer.gnome.org/notification-spec/#hints)
 
