@@ -17,7 +17,7 @@ see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/
 
     * app_name - String: You application's name.(Can be an empty string.)
 
-    * callback - Function/Method: The callback to be called once initialization has completed. A list of strings of the server capabilities and a dictionary of strings of the server info are passed to the callback. Use the capabilities and server info to decide what to do with hints. For example different server spec versions use slightly different hint names and different servers may support vendor specific hints.    
+    * callback - Function/Method: The callback to be called once initialization has completed. A dictionary of strings of the server info and a list of strings of the server capabilities are passed to the callback. Use the capabilities and server info to decide what to do with hints. For example different server spec versions use slightly different hint names and different servers may support vendor specific hints.    
 
 * <b>returns:</b>
 
