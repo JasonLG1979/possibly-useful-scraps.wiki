@@ -34,7 +34,23 @@ see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/
         for capability in capabilities:
             print(capability)
 ```
+<i>Output on Fedora 24 GNOME:</i>
+```bash
+Server information:
+spec_version 1.2
+vendor GNOME
+name gnome-shell
+version 3.20.3
 
+
+Server Capabilities:
+actions
+body
+body-markup
+icon-static
+persistence
+sound
+```
 ### new:
 <b><i>new(summary, body, icon)</i></b>
 
