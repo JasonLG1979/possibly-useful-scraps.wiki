@@ -139,7 +139,7 @@ see [org.freedesktop.Notifications.ActionInvoked](https://developer.gnome.org/no
 
 <i>Example:</i>
 ```python
-    self.notification.signals.connect('ActionInvoked', self.on_ActionInvoked)
+    self.notification.connect('ActionInvoked', self.on_ActionInvoked)
 
     def on_ActionInvoked(self, obj, signal):
         print(signal)
@@ -154,7 +154,7 @@ see [org.freedesktop.Notifications.NotificationClosed](https://developer.gnome.o
 
 <i>Example:</i>
 ```python
-    self.notification.signals.connect('NotificationClosed', self.on_NotificationClosed)
+    self.notification.connect('NotificationClosed', self.on_NotificationClosed)
 
     def on_NotificationClosed(self, obj, signal):
         print(signal)
