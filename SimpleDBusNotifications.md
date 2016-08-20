@@ -15,7 +15,7 @@ see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/
 
     * app_name - String: You application's name.(Can be an empty string.)
 
-    * callback - Function/Method: The callback to be called once initialization has completed. A list of the server's Capabilities and a dictionary of the server info is passed to the callback.
+    * callback - Function/Method: The callback to be called once initialization has completed. A list of strings of the server Capabilities and a dictionary of strings of the server info is passed to the callback.
 
 * <b>returns:</b>
 
