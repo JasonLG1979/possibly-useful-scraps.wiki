@@ -9,13 +9,13 @@ see [notification specs](https://developer.gnome.org/notification-spec)
 
 Used to asynchronously initialize SimpleDBusNotifications.(Must be called 1st and callback must return before any other Methods are called or signals connected.)
 
-see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/notification-spec/#protocol) and [org.freedesktop.Notifications.GetServerInformation](https://developer.gnome.org/notification-spec/#protocol)
+see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/notification-spec/#protocol),  [org.freedesktop.Notifications.GetServerInformation](https://developer.gnome.org/notification-spec/#protocol) and [Hints](https://developer.gnome.org/notification-spec/#hints)
 
 * <b>parameters:</b>
 
     * app_name - String: You application's name.(Can be an empty string.)
 
-    * callback - Function/Method: The callback to be called once initialization has completed. A list of strings of the server Capabilities and a dictionary of strings of the server info is passed to the callback.
+    * callback - Function/Method: The callback to be called once initialization has completed. A list of strings of the server capabilities and a dictionary of strings of the server info are passed to the callback. Use the capabilities and server info to decide what to do with hints. For example different server spec versions use slightly different hint names and different servers may support vendor specific hints.    
 
 * <b>returns:</b>
 
