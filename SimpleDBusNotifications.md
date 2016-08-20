@@ -2,6 +2,8 @@ Very simple DBus Notifications with hint and actions support, that does NOT depe
 
 Although both Initialization and the Notify method call are asynchronous, It is up to the application to decide/handle the synchronousity of the actions callbacks. They will by default be called synchronously in the main thread.
 
+if your callback does blocking I/O my [GLib_async decorator](https://github.com/JasonLG1979/possibly-useful-scraps/blob/master/GLib_async.py) might help you to not block the main thread and thus stop your UI from freezing up when doing blocking I/O.
+
 see [notification specs](https://developer.gnome.org/notification-spec) 
 
 ## Functions/Methods:
