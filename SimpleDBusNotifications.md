@@ -113,7 +113,7 @@ Clears all actions. Actions are persistent across notifications. Before new acti
 ### set_hint:
 <b><i>set_hint(key, value)</i></b>
 
-Set notification hints. hints are persistent and generally static with the exception of the hints used to set the icon/image. For the most part they only need to be set once. 
+Set notification hints. Hints are persistent and generally static with the exception of the hints used to set the icon/image. For the most part they only need to be set once. 
 
 see [Hints](https://developer.gnome.org/notification-spec/#hints)
 
