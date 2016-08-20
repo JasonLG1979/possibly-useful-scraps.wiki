@@ -1,0 +1,134 @@
+# SimpleDBusNotifications:
+
+Very simple DBus Notifications with hint and actions support. It uses the default timeout and each subsequent notification replaces the previous. Although both Initialization and the Notify method call are asynchronous, It is up to the application to decide/handle the synchronousity of the actions callbacks. They will by default be called synchronously in the main thread.
+
+see [notification specs](https://developer.gnome.org/notification-spec) 
+
+## Functions/Methods:
+
+### async_init:
+<b><i>async_init(app_name, callback)</i></b>
+
+Used to asynchronously initialize SimpleDBusNotifications.(Must be called 1st and callback must return before any other Methods are called or signals connected.)
+
+see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/notification-spec/#protocol)
+
+* <b>parameters:</b>
+
+    * app_name - String: You application's name.(Can be an empty string.)
+
+    * callback - Function/Method: The callback to be called once initialization has completed. Returns a list of the server's Capabilities in the callback.
+
+* <b>returns:</b>
+
+    * a SimpleDBusNotifications instance.
+
+<i>Example:</i>
+```python
+    self.notification = SimpleDBusNotifications.async_init('My App Name', self.on_init_finish)
+
+    def on_init_finish(self, caps):
+        for cap in caps:
+            print(cap)
+```
+
+### new:
+<b><i>new(summary, body, icon)</i></b>
+
+Show a new notification. Each subsequent notification replaces the previous.
+
+see [org.freedesktop.Notifications.Notify](https://developer.gnome.org/notification-spec/#protocol) and [icons-and-images](https://developer.gnome.org/notification-spec/#icons-and-images)
+* <b>parameters:</b>
+
+    * summary - String: The title of the notification.
+
+    * body - String: The subtitle of the notification.
+
+    * icon - String: An icon name or uri of an image to be displayed.
+
+<i>Example:</i>
+```python
+    self.notification.new('This is the summary.', 'This is the body.', 'dialog-information')
+```
+
+### add_action:
+<b><i>add_action(action_id, label, callback)</i></b>
+
+Adds Action Buttons to the notification if the server supports Actions.
+
+see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/notification-spec/#protocol)
+
+* <b>parameters:</b>
+
+    * action_id - String: The action_id(or icon to be displayed if the server supports action-icons).
+
+    * label - String: To be displayed in the Action Button.
+
+    * callback - Function/Method: Callback to be called when the Action Button is clicked.
+
+<i>Example:</i>
+```python
+    self.notification.add_action('media-playback-pause', 'Pause', self.pause)
+```
+
+### clear_actions:
+<b><i>clear_actions()</i></b>
+
+Clears all actions. Actions are persistent across notifications. Before new actions are added the previous actions may need to be cleared.   
+
+* <b>parameters:</b>
+    * None
+
+<i>Example:</i>
+```python
+    self.notification.clear_actions()
+```
+### set_hint:
+<b><i>set_hint(key, value)</i></b>
+
+Set notification hints.
+
+see [Hints](https://developer.gnome.org/notification-spec/#hints)
+
+* <b>parameters:</b>
+
+    * key - String: The hint name.
+
+    * value - GLib.Variant or None: A GLib.Variant value matching the hint name to set the hint or None to clear the hint.
+
+<i>Example:</i>
+```python
+    self.notification.set_hint('category', GLib.Variant('s', 'x-gnome.music'))
+```
+
+## Signals:
+
+### ActionInvoked:
+see [org.freedesktop.Notifications.ActionInvoked](https://developer.gnome.org/notification-spec/#Protocol)
+
+* <b>signal type:</b>
+
+    String: The action_id of the action that was invoked.
+
+<i>Example:</i>
+```python
+    self.notification.signals.connect('ActionInvoked', self.on_ActionInvoked)
+
+    def on_ActionInvoked(self, obj, signal):
+        print(signal)
+```
+
+### NotificationClosed:
+see [org.freedesktop.Notifications.NotificationClosed](https://developer.gnome.org/notification-spec/#Protocol)
+
+* <b>signal type:</b>
+
+    Integer: The reason the notification was closed.
+
+<i>Example:</i>
+```python
+    self.notification.signals.connect('NotificationClosed', self.on_NotificationClosed)
+
+    def on_NotificationClosed(self, obj, signal):
+        print(signal)
+```
