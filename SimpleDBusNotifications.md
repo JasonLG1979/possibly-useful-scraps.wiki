@@ -80,7 +80,7 @@ see [org.freedesktop.Notifications.Notify](https://developer.gnome.org/notificat
 
 <i>Example 2 , using a pixbuf as the notification icon:</i>
 
-* <i>Note:</i> An icon name or image URI is prefereed to coverting a pixbuf into raw image data. As per [GdkPixbuf.Pixbuf.read_pixel_bytes](https://lazka.github.io/pgi-docs/#GdkPixbuf-2.0/classes/Pixbuf.html#GdkPixbuf.Pixbuf.read_pixel_bytes) "Note that for mutable pixbufs, this function will incur a one-time copy of the pixel data for conversion into the returned" The copy seems to be blocking(?). Also note that the 'image-data' hint name varies by spec version.  
+* <i>Note:</i> An icon name or image URI is prefereed to coverting a pixbuf into raw image data. As per [GdkPixbuf.Pixbuf.get_pixels](https://lazka.github.io/pgi-docs/#GdkPixbuf-2.0/classes/Pixbuf.html#GdkPixbuf.Pixbuf.get_pixels) "This function will cause an implicit copy of the pixbuf data if the pixbuf was created from read-only data." Also note that the 'image-data' hint name varies by spec version.  
 ```python
     self.new_notification('This is the summary.', 'This is the body.', self.my_awesome_pixbuf_icon)
 
