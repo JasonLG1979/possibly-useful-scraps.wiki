@@ -1,4 +1,4 @@
-Very simple DBus Notifications with hint and actions support that does NOT depend on libnotify, but instead uses Gio. As the name implies, it is intended to be as simple as possible. It uses the default timeout and each subsequent notification replaces the previous. if you require advanced features you should look into [Gio.Notification](https://lazka.github.io/pgi-docs/#Gio-2.0/classes/Notification.html#Gio.Notification).
+Very simple DBus Notifications with hint and actions support that does NOT depend on libnotify, but instead uses Gio. As the name implies, it is intended to be as simple as possible. It uses the default timeout and each subsequent notification replaces the previous. If you require advanced features you should look into [Gio.Notification](https://lazka.github.io/pgi-docs/#Gio-2.0/classes/Notification.html#Gio.Notification).
 
 Although both Initialization and the Notify method call are asynchronous, It is up to the application to decide/handle the synchronousity of the actions callbacks. They will by default be called synchronously in the main thread.
 
@@ -69,7 +69,7 @@ see [org.freedesktop.Notifications.Notify](https://developer.gnome.org/notificat
 
     * body - String: The subtitle of the notification.
 
-    * icon - String: An icon name or uri of an image to be displayed. Can be an empty string indicating no icon. 
+    * icon - String: An icon name or URI of an image file to be displayed. Can be an empty string indicating no icon. 
 
         * <i>Note:</i> The icon/image used in the notification can also be set as a hint. But it must be remembered that hints are persistent so you may want to clear/overwrite said hint unless you want to use the same image over again.  
 
