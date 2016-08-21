@@ -78,6 +78,30 @@ see [org.freedesktop.Notifications.Notify](https://developer.gnome.org/notificat
     self.notification.new('This is the summary.', 'This is the body.', 'dialog-information')
 ```
 
+<i>Example 2 , using a pixbuf as the notification icon:</i>
+
+* <i>Note:</i> An icon name or image URI is prefereed to coverting a pixbuf into raw image data. As per [GdkPixbuf.Pixbuf.read_pixel_bytes](https://lazka.github.io/pgi-docs/#GdkPixbuf-2.0/classes/Pixbuf.html#GdkPixbuf.Pixbuf.read_pixel_bytes) "Note that for mutable pixbufs, this function will incur a one-time copy of the pixel data for conversion into the returned" The copy seems to be blocking(?). Also note that the 'image-data' hint name varies by spec version.  
+```python
+    self.new_notification('This is the summary.', 'This is the body.', self.my_awesome_pixbuf_icon)
+
+    def new_notification(self, summary, body, pixbuf_icon):
+        self.set_pixbuf_as_notification_icon(pixbuf_icon)
+        self.notification.new(summary, body, '')
+
+    def set_pixbuf_as_notification_icon(self, pixbuf_icon):
+        raw_image_data = GLib.Variant('(iiibiiay)',   
+                                      (pixbuf_icon.props.width,
+                                       pixbuf_icon.props.height,
+                                       pixbuf_icon.props.rowstride,
+                                       pixbuf_icon.props.has_alpha,
+                                       pixbuf_icon.props.bits_per_sample,
+                                       pixbuf_icon.props.n_channels,
+                                       pixbuf_icon.get_pixels(),
+                                      ),
+        )
+
+        self.notification.set_hint('image-data', raw_image_data)
+```
 ### add_action:
 <b><i>add_action(action_id, label, callback)</i></b>
 
