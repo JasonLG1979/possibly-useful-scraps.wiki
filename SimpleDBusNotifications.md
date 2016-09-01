@@ -57,8 +57,8 @@ icon-static
 persistence
 sound
 ```
-### new:
-<b><i>new(summary, body, icon)</i></b>
+### show_new:
+<b><i>show_new(summary, body, icon)</i></b>
 
 Show a new notification. Each subsequent notification replaces the previous.
 
@@ -75,7 +75,7 @@ see [org.freedesktop.Notifications.Notify](https://developer.gnome.org/notificat
 
 <i>Example:</i>
 ```python
-    self.notification.new('This is the summary.', 'This is the body.', 'dialog-information')
+    self.notification.show_new('This is the summary.', 'This is the body.', 'dialog-information')
 ```
 
 <i>Example 2 , using a pixbuf as the notification icon:</i>
@@ -86,7 +86,7 @@ see [org.freedesktop.Notifications.Notify](https://developer.gnome.org/notificat
 
     def new_notification(self, summary, body, pixbuf_icon):
         self.set_pixbuf_as_notification_icon(pixbuf_icon)
-        self.notification.new(summary, body, '')
+        self.notification.show_new(summary, body, '')
 
     def set_pixbuf_as_notification_icon(self, pixbuf_icon):
         raw_image_data = GLib.Variant('(iiibiiay)',   
