@@ -98,6 +98,21 @@ see [org.freedesktop.Notifications.Notify](https://developer.gnome.org/notificat
 
         self.notification.set_hint('image-data', raw_image_data)
 ```
+
+### close:
+<b><i>close()</i></b>
+
+Manually close the notification.
+
+see [org.freedesktop.Notifications.CloseNotification](https://developer.gnome.org/notification-spec/#protocol)
+* <b>parameters:</b>
+    * None
+
+<i>Example:</i>
+```python
+    self.notification.close()
+```
+
 ### add_action:
 <b><i>add_action(action_id, label, callback)</i></b>
 
