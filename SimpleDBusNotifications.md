@@ -1,8 +1,4 @@
-Very simple DBus Notifications with hint and actions support that does NOT depend on libnotify, but instead uses Gio. As the name implies, it is intended to be as simple as possible. It uses the default timeout and each subsequent notification replaces the previous. If you require advanced features you should look into [Gio.Notification](https://lazka.github.io/pgi-docs/#Gio-2.0/classes/Notification.html#Gio.Notification).
-
-Although both Initialization and the Notify method call are asynchronous, It is up to the application to decide/handle the synchronousity of the actions callbacks. They will by default be called synchronously in the main thread.
-
-if your callback does blocking I/O my [GLib_async decorator](https://github.com/JasonLG1979/possibly-useful-scraps/blob/master/GLib_async.py) might help you to not block the main thread and thus stop your UI from freezing up when doing said blocking I/O.
+Very simple asynchronous desktop notifications with hint and actions support that does NOT depend on libnotify, pydbus, dbus-python or any other python DBus/notifications bindings but instead uses pure PyGobject. As the name implies, it is intended to be as simple as possible. It uses the default timeout and each subsequent notification replaces the previous. Which should cover most casual use cases. If you require more advanced features you should look into [Gio.Notification](https://lazka.github.io/pgi-docs/#Gio-2.0/classes/Notification.html#Gio.Notification).
 
 see [notifications spec](https://developer.gnome.org/notification-spec) 
 
