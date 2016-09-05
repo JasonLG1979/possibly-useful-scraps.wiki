@@ -176,8 +176,8 @@ see [org.freedesktop.Notifications.ActionInvoked](https://developer.gnome.org/no
 ```python
     self.notification.connect('action-invoked', self.on_action_invoked)
 
-    def on_action_invoked(self, obj, signal):
-        print(signal)
+    def on_action_invoked(self, obj, action_id):
+        print(action_id)
 ```
 
 ### closed:
@@ -191,13 +191,13 @@ see [org.freedesktop.Notifications.NotificationClosed](https://developer.gnome.o
 ```python
     self.notification.connect('closed', self.on_closed)
 
-    def on_closed(self, obj, signal):
-        if signal == ClosedReason.EXPIRED:
+    def on_closed(self, obj, reason):
+        if reason == ClosedReason.EXPIRED:
             print('The notification expired.')
-        elif signal == ClosedReason.DISMISSED:
+        elif reason == ClosedReason.DISMISSED:
             print('The notification was dismissed by the user.')
-        elif signal == ClosedReason.CLOSEMETHOD:
+        elif reason == ClosedReason.CLOSEMETHOD:
             print('The notification was closed by a call to CloseNotification.')
-        elif signal == ClosedReason.UNDEFINED:
+        elif reason == ClosedReason.UNDEFINED:
             print('Undefined/reserved reasons.')
 ```
