@@ -165,7 +165,7 @@ see [Hints](https://developer.gnome.org/notification-spec/#hints)
 
 ## Signals:
 
-### ActionInvoked:
+### action-invoked:
 see [org.freedesktop.Notifications.ActionInvoked](https://developer.gnome.org/notification-spec/#Protocol)
 
 * <b>signal type:</b>
@@ -174,23 +174,30 @@ see [org.freedesktop.Notifications.ActionInvoked](https://developer.gnome.org/no
 
 <i>Example:</i>
 ```python
-    self.notification.connect('ActionInvoked', self.on_ActionInvoked)
+    self.notification.connect('action-invoked', self.on_action_invoked)
 
-    def on_ActionInvoked(self, obj, signal):
+    def on_action_invoked(self, obj, signal):
         print(signal)
 ```
 
-### NotificationClosed:
+### closed:
 see [org.freedesktop.Notifications.NotificationClosed](https://developer.gnome.org/notification-spec/#Protocol)
 
 * <b>signal type:</b>
 
-    Integer: The reason the notification was closed.
+    Enum: The reason the notification was closed.
 
 <i>Example:</i>
 ```python
-    self.notification.connect('NotificationClosed', self.on_NotificationClosed)
+    self.notification.connect('closed', self.on_closed)
 
-    def on_NotificationClosed(self, obj, signal):
-        print(signal)
+    def on_closed(self, obj, signal):
+        if signal == ClosedReason.EXPIRED:
+            print('The notification expired.')
+        elif signal == ClosedReason.DISMISSED:
+            print('The notification was dismissed by the user.')
+        elif signal == ClosedReason.CLOSEMETHOD:
+            print('The notification was closed by a call to CloseNotification.')
+        elif signal == ClosedReason.UNDEFINED:
+            print('Undefined/reserved reasons.')
 ```
