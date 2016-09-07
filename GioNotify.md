@@ -7,7 +7,7 @@ see [notifications spec](https://developer.gnome.org/notification-spec)
 ### async_init:
 <b><i>async_init(app_name, callback)</i></b>
 
-Used to asynchronously initialize SimpleDBusNotifications.(Must be called 1st and callback must return before any other Methods are called or signals connected.)
+Used to asynchronously initialize GioNotify.(Must be called 1st and callback must return before any other Methods are called or signals connected.)
 
 see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/notification-spec/#protocol),  [org.freedesktop.Notifications.GetServerInformation](https://developer.gnome.org/notification-spec/#protocol) and [Hints](https://developer.gnome.org/notification-spec/#hints)
 
@@ -21,11 +21,11 @@ see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/
 
 * <b>returns:</b>
 
-    * a SimpleDBusNotifications instance.
+    * a GioNotify instance.
 
 <i>Example:</i>
 ```python
-    self.notification = SimpleDBusNotifications.async_init('My App Name', self.on_init_finish)
+    self.notification = GioNotify.async_init('My App Name', self.on_init_finish)
 
     def on_init_finish(self, server_info, capabilities):
         print('Server information:')
