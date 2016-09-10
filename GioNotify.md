@@ -72,7 +72,7 @@ Used to synchronously initialize GioNotify.(Must be called 1st before any other 
         self.notification = GioNotify.sync_init('My App Name')
     except Exception as e:
         self.notification = None
-        return 'Oh Snap!!! This went wrong: {}'.format(e)  
+        print('Oh Snap!!! This went wrong: {}'.format(e))  
 ```
 * <i>Note:</i> Useful when you need initialization to block, for example, for use in a try, except block. 
 
