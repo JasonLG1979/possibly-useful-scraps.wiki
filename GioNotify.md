@@ -53,6 +53,25 @@ icon-static
 persistence
 sound
 ```
+### sync_init:
+<b><i>async_init(app_name)</i></b>
+
+Used to synchronously initialize GioNotify.(Must be called 1st and callback must return before any other Methods are called or signals connected.)
+
+* <b>parameters:</b>
+
+    * app_name - String: You application's name.(Can be an empty string.)    
+
+* <b>returns:</b>
+
+    * a GioNotify instance.
+
+<i>Example:</i>
+```python
+    self.notification = GioNotify.async_init('My App Name')
+```
+* <i>Note:</i> Useful when you need initialization to block, for example, for use in a try, except block. 
+
 ### show_new:
 <b><i>show_new(summary, body, icon)</i></b>
 
@@ -163,6 +182,39 @@ see [Hints](https://developer.gnome.org/notification-spec/#hints)
     self.notification.set_hint('category', GLib.Variant('s', 'x-gnome.music'))
 ```
 
+##Properties:
+
+### capabilities:
+
+see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/notification-spec/#protocol)
+
+* <b>return type:</b>
+
+    * List: A list of strings of the server's capabilities.
+
+<i>Example:</i>
+```python
+    caps = self.notification.capabilities
+    self.supports_action_icons = 'action-icons' in caps
+    self.supports_actions = 'actions' in caps
+    self.supports_body_markup = 'body-markup' in caps
+```
+### server_information:
+
+see [org.freedesktop.Notifications.GetServerInformation](https://developer.gnome.org/notification-spec/#protocol)
+
+* <b>return type:</b>
+
+    * Dict: A dict of strings containing the server's information.
+
+<i>Example:</i>
+```python
+    server_info = self.notification.server_information
+    self.server_name = server_info['name']
+    self.server_vendor = server_info['vendor']
+    self.server_version = server_info['version']
+    self.server_spec_version = server_info['spec_version']
+```   
 ## Signals:
 
 ### action-invoked:
