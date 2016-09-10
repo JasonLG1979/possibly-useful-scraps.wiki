@@ -222,7 +222,7 @@ see [org.freedesktop.Notifications.ActionInvoked](https://developer.gnome.org/no
 
 * <b>signal type:</b>
 
-    String: The action_id of the action that was invoked.
+     * String: The action_id of the action that was invoked.
 
 <i>Example:</i>
 ```python
@@ -237,7 +237,7 @@ see [org.freedesktop.Notifications.NotificationClosed](https://developer.gnome.o
 
 * <b>signal type:</b>
 
-    Enum: The reason the notification was closed.
+    * Enum: The reason the notification was closed.
 
 <i>Example:</i>
 ```python
