@@ -56,7 +56,7 @@ sound
 ### sync_init:
 <b><i>async_init(app_name)</i></b>
 
-Used to synchronously initialize GioNotify.(Must be called 1st and callback must return before any other Methods are called or signals connected.)
+Used to synchronously initialize GioNotify.(Must be called 1st before any other Methods are called or signals connected.)
 
 * <b>parameters:</b>
 
