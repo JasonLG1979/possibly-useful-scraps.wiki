@@ -69,7 +69,7 @@ Used to synchronously initialize GioNotify.(Must be called 1st and callback must
 <i>Example:</i>
 ```python
     try:
-        self.notification = GioNotify.async_init('My App Name')
+        self.notification = GioNotify.sync_init('My App Name')
     except Exception as e:
         self.notification = None
         return 'Oh Snap!!! This went wrong: {}'.format(e)  
