@@ -247,7 +247,7 @@ see [org.freedesktop.Notifications.NotificationClosed](https://developer.gnome.o
 ```python
     self.notification.connect('closed', self.on_closed)
 
-    def on_closed(self, obj, reason):
+    def on_closed(self, obj, closed_reason):
         if reason is GioNotify.Closed.REASON_EXPIRED:
             print('The notification expired.')
         elif reason is GioNotify.Closed.REASON_DISMISSED:
@@ -256,4 +256,11 @@ see [org.freedesktop.Notifications.NotificationClosed](https://developer.gnome.o
             print('The notification was closed by a call to CloseNotification.')
         elif reason is GioNotify.Closed.REASON_UNDEFINED:
             print('Undefined/reserved reasons.')
+```
+
+<i>Or</i>
+
+```python
+    def on_closed(self, obj, closed_reason):
+        print(closed_reason.explanation)
 ```
