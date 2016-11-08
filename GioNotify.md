@@ -54,7 +54,7 @@ persistence
 sound
 ```
 ### sync_init:
-<b><i>async_init(app_name)</i></b>
+<b><i>sync_init(app_name)</i></b>
 
 Used to synchronously initialize GioNotify.(Must be called 1st before any other Methods are called or signals connected.)
 
