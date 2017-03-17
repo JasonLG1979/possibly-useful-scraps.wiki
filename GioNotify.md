@@ -186,7 +186,7 @@ see [Hints](https://developer.gnome.org/notification-spec/#hints)
     self.notification.set_hint('category', GLib.Variant('s', 'x-gnome.music'))
 ```
 
-##Properties:
+## Properties:
 
 ### capabilities:
 
