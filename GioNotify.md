@@ -24,6 +24,7 @@ see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/
     * a GioNotify instance.
 
 <i>Example:</i>
+
 ```python
     self.notification = GioNotify.async_init('My App Name', self.on_init_finish)
 
@@ -36,14 +37,15 @@ see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/
         for capability in capabilities:
             print(capability)
 ```
+
 <i>Output on Fedora 24 GNOME:</i>
+
 ```bash
 Server information:
 spec_version 1.2
 vendor GNOME
 name gnome-shell
 version 3.20.3
-
 
 Server Capabilities:
 actions
@@ -53,6 +55,7 @@ icon-static
 persistence
 sound
 ```
+
 ### sync_init:
 <b><i>sync_init(app_name)</i></b>
 
@@ -67,6 +70,7 @@ Used to synchronously initialize GioNotify.(Must be called 1st before any other 
     * a GioNotify instance.
 
 <i>Example:</i>
+
 ```python
     try:
         self.notification = GioNotify.sync_init('My App Name')
@@ -74,6 +78,7 @@ Used to synchronously initialize GioNotify.(Must be called 1st before any other 
         self.notification = None
         print('Oh Snap!!! This went wrong: {}'.format(e))  
 ```
+
 * <i>Note:</i> Useful when you need initialization to block, for example, for use in a try, except block. 
 
 ### show_new:
@@ -93,13 +98,15 @@ see [org.freedesktop.Notifications.Notify](https://developer.gnome.org/notificat
         * <i>Note:</i> The icon/image used in the notification can also be set as a hint. But it must be remembered that hints are persistent so you may want to clear/overwrite said hint unless you want to use the same image over again.  
 
 <i>Example:</i>
+
 ```python
     self.notification.show_new('This is the summary.', 'This is the body.', 'dialog-information')
 ```
 
 <i>Example 2 , using a pixbuf as the notification icon:</i>
 
-* <i>Note:</i> An icon name or image URI is prefereed to coverting a pixbuf into raw image data. As per [GdkPixbuf.Pixbuf.get_pixels](https://lazka.github.io/pgi-docs/#GdkPixbuf-2.0/classes/Pixbuf.html#GdkPixbuf.Pixbuf.get_pixels) "This function will cause an implicit copy of the pixbuf data if the pixbuf was created from read-only data." Also note that the 'image-data' hint name varies by spec version.  
+* <i>Note:</i> An icon name or image URI is prefereed to coverting a pixbuf into raw image data. As per [GdkPixbuf.Pixbuf.get_pixels](https://lazka.github.io/pgi-docs/#GdkPixbuf-2.0/classes/Pixbuf.html#GdkPixbuf.Pixbuf.get_pixels) "This function will cause an implicit copy of the pixbuf data if the pixbuf was created from read-only data." Also note that the 'image-data' hint name varies by spec version.
+  
 ```python
     self.new_notification('This is the summary.', 'This is the body.', self.my_awesome_pixbuf_icon)
 
@@ -132,6 +139,7 @@ see [org.freedesktop.Notifications.CloseNotification](https://developer.gnome.or
     * None
 
 <i>Example:</i>
+
 ```python
     self.notification.close()
 ```
@@ -152,6 +160,7 @@ see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/
     * callback - Function/Method: Callback to be called when the Action Button is clicked.
 
 <i>Example:</i>
+
 ```python
     self.notification.add_action('media-playback-pause', 'Pause', self.pause)
 ```
@@ -165,9 +174,11 @@ Clears all actions. Actions are persistent across notifications. Before new acti
     * None
 
 <i>Example:</i>
+
 ```python
     self.notification.clear_actions()
 ```
+
 ### set_hint:
 <b><i>set_hint(key, value)</i></b>
 
@@ -182,6 +193,7 @@ see [Hints](https://developer.gnome.org/notification-spec/#hints)
     * value - GLib.Variant or None: A GLib.Variant value matching the hint name to set the hint or None to clear the hint.
 
 <i>Example:</i>
+
 ```python
     self.notification.set_hint('category', GLib.Variant('s', 'x-gnome.music'))
 ```
@@ -197,12 +209,14 @@ see [org.freedesktop.Notifications.GetCapabilities](https://developer.gnome.org/
     * List: A list of strings of the server's capabilities.
 
 <i>Example:</i>
+
 ```python
     caps = self.notification.capabilities
     self.supports_action_icons = 'action-icons' in caps
     self.supports_actions = 'actions' in caps
     self.supports_body_markup = 'body-markup' in caps
 ```
+
 ### server_information:
 
 see [org.freedesktop.Notifications.GetServerInformation](https://developer.gnome.org/notification-spec/#protocol)
@@ -212,13 +226,15 @@ see [org.freedesktop.Notifications.GetServerInformation](https://developer.gnome
     * Dict: A dict of strings containing the server's information.
 
 <i>Example:</i>
+
 ```python
     server_info = self.notification.server_information
     self.server_name = server_info['name']
     self.server_vendor = server_info['vendor']
     self.server_version = server_info['version']
     self.server_spec_version = server_info['spec_version']
-```   
+```
+   
 ## Signals:
 
 ### action-invoked:
@@ -229,6 +245,7 @@ see [org.freedesktop.Notifications.ActionInvoked](https://developer.gnome.org/no
      * String: The action_id of the action that was invoked.
 
 <i>Example:</i>
+
 ```python
     self.notification.connect('action-invoked', self.on_action_invoked)
 
@@ -244,6 +261,7 @@ see [org.freedesktop.Notifications.NotificationClosed](https://developer.gnome.o
     * Enum: The reason the notification was closed.
 
 <i>Example:</i>
+
 ```python
     self.notification.connect('closed', self.on_closed)
 
